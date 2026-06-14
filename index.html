@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIGIS — Plataforma de Apoyo Psicosocial</title>
+  <meta name="description" content="Para los que cuidan a quienes más lo necesitan. Plataforma de Apoyo Psicosocial para equipos de protección infantil en Chile."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a2530;
+      --paper: #f3f0e8;
+      --teal: #0e6b5e;
+      --teal-mid: #1a9f8e;
+      --teal-soft: #e0efec;
+      --navy: #1e3a5f;
+      --clay: #b85c35;
+      --muted: #68768a;
+      --line: #e2dbd0;
+      --gold: #9a6e10;
+      --warm: #c17f3a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Newsreader', Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(150deg, #0d1f2d 0%, #1a3a5f 45%, #0e5048 100%);
+      z-index: 0;
+    }
+
+    .hero-glow {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-glow-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(26,159,142,0.18) 0%, transparent 70%);
+      top: -200px; right: -150px;
+      animation: breathe 7s ease-in-out infinite;
+    }
+    .hero-glow-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(193,127,58,0.12) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      animation: breathe 9s ease-in-out infinite reverse;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.7; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.75rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* ── LOGO SVG ── */
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .logo-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .logo-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: 'Newsreader', serif;
+      margin-top: 0.15rem;
+    }
+
+    .nav-badge {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.07);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ── HERO CONTENT ── */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 2rem 6rem;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #1a9f8e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+      animation: fadeUp 0.9s ease 0.15s both;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      font-weight: 700;
+      background: linear-gradient(120deg, #7ecfbe, #c17f3a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.9s ease 0.3s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.9s ease 0.45s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, #0e6b5e, #1a9f8e);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.95rem 2.1rem;
+      border-radius: 0.75rem;
+      font-family: 'Newsreader', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 8px 28px rgba(14,107,94,0.45);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(14,107,94,0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      padding: 0.95rem 2rem;
+      border-radius: 0.75rem;
+      font-family: 'Newsreader', serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.13);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── WAVE ── */
+    .wave svg { display: block; width: 100%; margin-bottom: -2px; }
+
+    /* ── FEATURES ── */
+    .features {
+      background: var(--paper);
+      padding: 5rem 2.5rem;
+    }
+
+    .features-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 3.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--warm));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(14,107,94,0.3);
+      box-shadow: 0 10px 36px rgba(14,107,94,0.08);
+      transform: translateY(-4px);
+    }
+
+    .feature-card:hover::after { transform: scaleX(1); }
+
+    .feature-emoji {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: linear-gradient(135deg, var(--ink) 0%, #1a3a5f 100%);
+      padding: 4.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-glow {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,159,142,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-num span { color: #7ecfbe; }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    /* ── HOW ── */
+    .how {
+      background: var(--paper);
+      padding: 5rem 2.5rem;
+    }
+
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .how-step { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .step-num {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14,107,94,0.3);
+    }
+
+    .step-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .step-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      background: linear-gradient(135deg, #0a4a40 0%, #0e6b5e 50%, #0d5a4f 100%);
+      padding: 5.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      top: -250px; right: -150px;
+    }
+
+    .cta-final::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(193,127,58,0.08);
+      bottom: -150px; left: -100px;
+    }
+
+    .cta-final-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-final-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .cta-final-desc {
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #fff;
+      color: var(--teal);
+      text-decoration: none;
+      padding: 1rem 2.25rem;
+      border-radius: 0.75rem;
+      font-family: 'Newsreader', serif;
+      font-size: 0.97rem;
+      font-weight: 700;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 1.75rem 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-logo-mark { width: 28px; height: 28px; }
+
+    .footer-logo-text {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-text {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1.25rem; }
+      .hero-content { padding: 1.5rem 1.25rem 4rem; }
+      .features, .how, .stats, .cta-final { padding: 3.5rem 1.25rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <nav>
+      <div class="nav-logo">
+        <!-- LOGO: escudo + brote = seguridad + esperanza -->
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1a9f8e"/>
+              <stop offset="100%" stop-color="#0e6b5e"/>
+            </linearGradient>
+            <linearGradient id="sproutGrad" x1="24" y1="36" x2="24" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7ecfbe"/>
+              <stop offset="100%" stop-color="#fff"/>
+            </linearGradient>
+            <linearGradient id="warmGrad" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c17f3a"/>
+              <stop offset="100%" stop-color="#e8a44a"/>
+            </linearGradient>
+          </defs>
+          <!-- Escudo base -->
+          <path d="M24 3 L42 10 L42 24 C42 34 33 41.5 24 45 C15 41.5 6 34 6 24 L6 10 Z"
+                fill="url(#shieldGrad)" opacity="0.95"/>
+          <!-- Brillo superior -->
+          <path d="M24 3 L42 10 L42 18 C38 15 31 12 24 12 C17 12 10 15 6 18 L6 10 Z"
+                fill="white" opacity="0.12"/>
+          <!-- Brote central: tallo -->
+          <line x1="24" y1="35" x2="24" y2="20" stroke="url(#sproutGrad)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Hoja izquierda -->
+          <path d="M24 26 Q18 22 17 17 Q22 18 24 23" fill="url(#sproutGrad)" opacity="0.9"/>
+          <!-- Hoja derecha -->
+          <path d="M24 23 Q26 18 31 17 Q30 22 24 26" fill="url(#sproutGrad)" opacity="0.75"/>
+          <!-- Brote superior / flor -->
+          <circle cx="24" cy="18" r="2.5" fill="url(#warmGrad)"/>
+          <circle cx="24" cy="18" r="1.2" fill="#fff" opacity="0.6"/>
+          <!-- Pequeñas estrellas de esperanza -->
+          <circle cx="14" cy="14" r="1" fill="#7ecfbe" opacity="0.6"/>
+          <circle cx="34" cy="12" r="0.8" fill="#c17f3a" opacity="0.5"/>
+          <circle cx="11" cy="22" r="0.7" fill="#7ecfbe" opacity="0.4"/>
+        </svg>
+
+        <div class="logo-text-wrap">
+          <span class="logo-name">SIGIS</span>
+          <span class="logo-sub">Plataforma de Apoyo Psicosocial</span>
+        </div>
+      </div>
+      <span class="nav-badge">Chile · 2026</span>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <div class="hero-tag-dot"></div>
+        Para equipos de protección infantil
+      </div>
+
+      <h1 class="hero-title">
+        Para los que cuidan<br/>
+        <em>a quienes más lo necesitan</em>
+      </h1>
+
+      <p class="hero-sub">
+        SIGIS apoya a los equipos psicosociales en Chile a gestionar su trabajo
+        con claridad, privacidad y menos carga administrativa.
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://sigis-app-proyectoseba.vercel.app" class="btn-primary" target="_blank">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13 12H3"/>
+          </svg>
+          Ingresar al sistema
+        </a>
+        <a href="#features" class="btn-secondary">Conocer más ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE -->
+  <div class="wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:72px">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f3f0e8"/>
+    </svg>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="features-inner">
+      <span class="section-label">¿Qué hace SIGIS?</span>
+      <h2 class="section-title">Todo lo que tu equipo necesita,<br/>en un solo lugar</h2>
+      <p class="section-desc">Diseñado con y para profesionales del área psicosocial en Chile. Sin tecnicismos innecesarios, sin burocracia digital.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-emoji">📋</span>
+          <div class="feature-title">Gestión de casos protegida</div>
+          <p class="feature-desc">Cada NNA se identifica con un alias. El nombre real queda resguardado con registro de acceso. La privacidad no es opcional.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🎙️</span>
+          <div class="feature-title">Registro por voz</div>
+          <p class="feature-desc">Habla y el sistema organiza tu relato en formato técnico. Menos tiempo en el computador, más tiempo con las familias.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🤝</span>
+          <div class="feature-title">Trabajo en equipo</div>
+          <p class="feature-desc">Sugerencias entre profesionales, alertas preventivas y grupos de intervención detectados automáticamente.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">⚖️</span>
+          <div class="feature-title">Documentos para tribunales</div>
+          <p class="feature-desc">Genera borradores de informes para Juzgados de Familia con lenguaje técnico-jurídico chileno. Solo completa y firma.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">📊</span>
+          <div class="feature-title">Métricas institucionales</div>
+          <p class="feature-desc">Dashboard en tiempo real con distribución de riesgo, cupos, alertas activas y actividad del equipo.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🏢</span>
+          <div class="feature-title">Multi-organización</div>
+          <p class="feature-desc">Cada OPD, fundación o programa tiene su propio espacio aislado. Un administrador gestiona todo desde un panel central.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-glow"></div>
+    <div class="stats-inner">
+      <div>
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">Módulos de<br/>intervención</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Privacidad<br/>de datos NNA</div>
+      </div>
+      <div>
+        <div class="stat-num"><span>∞</span></div>
+        <div class="stat-label">Organizaciones<br/>gestionables</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Instalación<br/>requerida</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="how">
+    <div class="how-inner">
+      <span class="section-label">¿Cómo funciona?</span>
+      <h2 class="section-title">Simple desde el primer día</h2>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Tu organización se registra</div>
+            <p class="step-desc">El administrador crea tu OPD o programa. El equipo recibe sus accesos listos para usar desde cualquier dispositivo.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Cada profesional ingresa sus casos</div>
+            <p class="step-desc">Con alias para proteger la identidad del NNA. El registro es rápido — por voz o texto, con asistencia de IA.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">El equipo trabaja coordinado</div>
+            <p class="step-desc">Sugerencias entre colegas, alertas preventivas y grupos de intervención se detectan automáticamente.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Jefatura tiene visión completa</div>
+            <p class="step-desc">Dashboard, aprobación de cambios, documentos para tribunales y exportación de reportes en un clic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="cta-final-inner">
+      <h2 class="cta-final-title">¿Listo para comenzar?</h2>
+      <p class="cta-final-desc">
+        Accede al sistema ahora. Si eres parte de un programa de protección infantil en Chile,
+        contacta a tu administrador para obtener tus credenciales de acceso.
+      </p>
+      <a href="https://sigis-app-proyectoseba.vercel.app" class="btn-white" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13 12H3"/>
+        </svg>
+        Ingresar al sistema SIGIS
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg class="footer-logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 3 L42 10 L42 24 C42 34 33 41.5 24 45 C15 41.5 6 34 6 24 L6 10 Z" fill="#0e6b5e" opacity="0.9"/>
+          <line x1="24" y1="35" x2="24" y2="20" stroke="#7ecfbe" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 26 Q18 22 17 17 Q22 18 24 23" fill="#7ecfbe" opacity="0.9"/>
+          <path d="M24 23 Q26 18 31 17 Q30 22 24 26" fill="#7ecfbe" opacity="0.7"/>
+          <circle cx="24" cy="18" r="2.5" fill="#c17f3a"/>
+        </svg>
+        <span class="footer-logo-text">SIGIS</span>
+      </div>
+      <span class="footer-text">Plataforma de Apoyo Psicosocial · Chile · 2026</span>
+      <span class="footer-text">sistemasigis.cl</span>
+    </div>
+  </footer>
+
+</body>
+</html>
